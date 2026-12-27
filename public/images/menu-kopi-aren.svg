@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FAF4EA"/>
+      <stop offset="100%" stop-color="#E6D9C7"/>
+    </radialGradient>
+    <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="55%" stop-color="#E9D6BE"/>
+      <stop offset="100%" stop-color="#8B512B"/>
+    </linearGradient>
+    <linearGradient id="espresso" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4B2816"/>
+      <stop offset="100%" stop-color="#7A4426"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <!-- Travertine Coaster -->
+  <ellipse cx="300" cy="465" rx="145" ry="34" fill="#D5C7B6"/>
+  <ellipse cx="300" cy="458" rx="145" ry="30" fill="#EAE0D3"/>
+  <!-- Glass Cup -->
+  <path d="M210 185 L390 185 L368 455 Q300 475 232 455 Z" fill="url(#milk)" stroke="#FFF" stroke-width="4" opacity="0.95"/>
+  <!-- Palm Sugar Swirl -->
+  <path d="M234 405 Q295 435 366 398 L368 455 Q300 475 232 455 Z" fill="#6D3819"/>
+  <!-- Espresso Top Layer & Ice Cubes -->
+  <path d="M215 215 Q300 232 385 215 L381 268 Q300 288 219 268 Z" fill="url(#espresso)" opacity="0.9"/>
+  <rect x="242" y="195" width="48" height="44" rx="8" transform="rotate(-10 266 217)" fill="#FFF" opacity="0.45"/>
+  <rect x="305" y="198" width="52" height="46" rx="8" transform="rotate(12 331 221)" fill="#FFF" opacity="0.4"/>
+  <!-- Ribbed Glass Lines -->
+  <line x1="245" y1="195" x2="255" y2="450" stroke="#FFF" stroke-width="2" opacity="0.35"/>
+  <line x1="282" y1="195" x2="286" y2="455" stroke="#FFF" stroke-width="2" opacity="0.35"/>
+  <line x1="320" y1="195" x2="316" y2="455" stroke="#FFF" stroke-width="2" opacity="0.35"/>
+  <line x1="355" y1="195" x2="345" y2="450" stroke="#FFF" stroke-width="2" opacity="0.35"/>
+  <!-- Coffee Beans -->
+  <ellipse cx="170" cy="480" rx="18" ry="12" transform="rotate(-25 170 480)" fill="#4A2816"/>
+  <ellipse cx="435" cy="472" rx="16" ry="11" transform="rotate(20 435 472)" fill="#5C341D"/>
+</svg>

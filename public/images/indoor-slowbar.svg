@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#362820"/>
+      <stop offset="100%" stop-color="#1E1713"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FA89B"/>
+      <stop offset="65%" stop-color="#C8D6C9"/>
+      <stop offset="100%" stop-color="#4A6453"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#F6C88A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F6C88A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Panoramic Window -->
+  <rect x="60" y="55" width="430" height="330" rx="8" fill="url(#win)" stroke="#231914" stroke-width="10"/>
+  <path d="M60 280 Q180 220 310 265 T490 245 L490 385 L60 385 Z" fill="#3B5343" opacity="0.75"/>
+  <path d="M60 325 Q210 285 370 315 T490 300 L490 385 L60 385 Z" fill="#2A3E31"/>
+  <line x1="275" y1="55" x2="275" y2="385" stroke="#231914" stroke-width="8"/>
+  <!-- Pendant Lamps -->
+  <line x1="600" y1="0" x2="600" y2="145" stroke="#18120F" stroke-width="3"/>
+  <path d="M565 145 Q600 120 635 145 Z" fill="#B85D3B"/>
+  <circle cx="600" cy="180" r="140" fill="url(#glow)"/>
+  <line x1="700" y1="0" x2="700" y2="175" stroke="#18120F" stroke-width="3"/>
+  <path d="M672 175 Q700 155 728 175 Z" fill="#C97A4B"/>
+  <!-- Slow Bar Counter & Pour Over -->
+  <rect x="40" y="405" width="720" height="24" rx="4" fill="#8C593B"/>
+  <rect x="40" y="429" width="720" height="171" fill="#4A3224"/>
+  <!-- V60 Carafe & Dripper -->
+  <path d="M555 340 L605 340 L590 368 L570 368 Z" fill="#EFE8DE"/>
+  <rect x="562" y="368" width="36" height="37" rx="8" fill="#E5DCD0" opacity="0.85"/>
+  <path d="M565 385 Q580 390 595 385 L595 402 L565 402 Z" fill="#4E2A18"/>
+  <!-- Terracotta Armchair -->
+  <rect x="130" y="360" width="145" height="95" rx="22" fill="#B85D3B"/>
+  <rect x="115" y="405" width="32" height="80" rx="12" fill="#9A492C"/>
+  <rect x="260" y="405" width="32" height="80" rx="12" fill="#9A492C"/>
+  <rect x="145" y="435" width="115" height="35" rx="8" fill="#C96D4B"/>
+  <!-- Side Table & Cup -->
+  <rect x="330" y="430" width="90" height="12" rx="4" fill="#A67454"/>
+  <rect x="370" y="442" width="10" height="85" fill="#2A1F1A"/>
+  <rect x="358" y="406" width="34" height="24" rx="6" fill="#FAF7F2"/>
+</svg>

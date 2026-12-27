@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel — Sahva Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin.css?v=2" />
+  </head>
+  <body>
+    <!-- Login Gate -->
+    <div id="loginView" class="login-wrap">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand-badge">S</div>
+          <div>
+            <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1">
+              Sahva Coffee
+            </div>
+            <div style="font-size: 0.82rem; color: var(--ink-muted)">Panel Manajemen &amp; Reservasi</div>
+          </div>
+        </div>
+
+        <form id="loginForm" class="form-grid" style="grid-template-columns: 1fr">
+          <div class="form-group">
+            <label for="loginUser">Username</label>
+            <input id="loginUser" name="username" class="form-control" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Password</label>
+            <input
+              id="loginPass"
+              name="password"
+              type="password"
+              class="form-control"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px">Masuk ke Panel Admin</button>
+        </form>
+
+        <div class="demo-hint">
+          <div>
+            <strong>Akun Default:</strong><br />
+            User: <code>admin</code> · Pass: <code>sahva2026</code>
+          </div>
+          <button type="button" id="fillDemoBtn" class="btn btn-outline btn-sm">Isi Otomatis</button>
+        </div>
+
+        <div id="loginError" style="color: var(--danger); font-size: 0.86rem; margin-top: 8px"></div>
+        <div style="text-align: center; margin-top: 14px">
+          <a href="/" style="font-size: 0.86rem; color: var(--ink-muted)">← Kembali ke Website Sahva Coffee</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authenticated Admin Workspace -->
+    <div id="adminApp" class="admin-shell hidden">
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar-brand">
+            <span class="brand-badge" style="width: 34px; height: 34px; font-size: 1.05rem">S</span>
+            <span>Sahva Admin</span>
+          </div>
+          <nav class="sidebar-nav" id="sidebarNav">
+            <button class="nav-item active" data-tab="dashboard" type="button">
+              <span>Ringkasan</span>
+            </button>
+            <button class="nav-item" data-tab="bookings" type="button">
+              <span>Kelola Booking</span>
+              <span class="nav-badge hidden" id="badgePending">0</span>
+            </button>
+            <button class="nav-item" data-tab="menu" type="button">
+              <span>Pilihan Menu</span>
+            </button>
+            <button class="nav-item" data-tab="spaces" type="button">
+              <span>Indoor, Outdoor &amp; View</span>
+            </button>
+            <button class="nav-item" data-tab="messages" type="button">
+              <span>Pesan Masuk</span>
+              <span class="nav-badge hidden" id="badgeUnread">0</span>
+            </button>
+            <button class="nav-item" data-tab="settings" type="button">
+              <span>Kontak &amp; Pengaturan</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <a href="/" target="_blank" class="btn btn-outline btn-sm" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.2)">
+            Lihat Website Publik ↗
+          </a>
+          <button id="logoutBtn" type="button" class="btn btn-danger btn-sm">Keluar (Logout)</button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <div class="topbar">
+          <div>
+            <h1 class="page-title" id="pageTitle">Ringkasan Operasional</h1>
+            <div style="font-size: 0.88rem; color: var(--ink-muted)" id="adminGreeting">Selamat datang, Manager</div>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button type="button" id="refreshBtn" class="btn btn-outline">↻ Refresh Data</button>
+          </div>
+        </div>
+
+        <!-- TAB: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel">
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2 style="margin: 0; font-size: 1.15rem">Reservasi Terbaru</h2>
+              <button type="button" class="btn btn-outline btn-sm" data-goto-tab="bookings">Lihat Semua Booking →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Pelanggan</th>
+                    <th>Jadwal</th>
+                    <th>Area &amp; Tamu</th>
+                    <th>Status</th>
+                    <th>Aksi Cepat</th>
+                  </tr>
+                </thead>
+                <tbody id="recentBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: BOOKINGS -->
+        <section id="tab-bookings" class="tab-panel hidden">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div class="filter-row" id="bookingStatusFilters">
+                <button class="chip active" data-bfilter="all" type="button">Semua</button>
+                <button class="chip" data-bfilter="pending" type="button">Menunggu</button>
+                <button class="chip" data-bfilter="confirmed" type="button">Terkonfirmasi</button>
+                <button class="chip" data-bfilter="completed" type="button">Selesai</button>
+                <button class="chip" data-bfilter="cancelled" type="button">Dibatalkan</button>
+              </div>
+              <input
+                type="search"
+                id="bookingSearchInput"
+                class="form-control"
+                style="max-width: 260px"
+                placeholder="Cari nama, kode, atau HP..."
+              />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Tamu &amp; Kontak</th>
+                    <th>Tanggal &amp; Jam</th>
+                    <th>Area &amp; Catatan</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="allBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: MENU -->
+        <section id="tab-menu" class="tab-panel hidden">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2 style="margin: 0; font-size: 1.15rem">Daftar Menu Sahva Coffee</h2>
+                <span style="font-size: 0.84rem; color: var(--ink-muted)">
+                  Tambah, ubah deskripsi, upload foto, atau nonaktifkan stok menu secara real-time.
+                </span>
+              </div>
+              <button type="button" id="addMenuBtn" class="btn btn-primary">+ Tambah Menu Baru</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Nama Menu &amp; Deskripsi</th>
+                    <th>Kategori</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="menuTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SPACES (INDOOR / OUTDOOR / SCENIC) -->
+        <section id="tab-spaces" class="tab-panel hidden">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2 style="margin: 0; font-size: 1.15rem">Kelola Area Indoor, Outdoor &amp; Pemandangan</h2>
+                <span style="font-size: 0.84rem; color: var(--ink-muted)">
+                  Foto dan deskripsi di sini langsung tampil di galeri website utama.
+                </span>
+              </div>
+              <button type="button" id="addSpaceBtn" class="btn btn-primary">+ Tambah Area / Spot Baru</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Nama Area</th>
+                    <th>Kategori</th>
+                    <th>Kapasitas &amp; Highlight</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="spacesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: MESSAGES -->
+        <section id="tab-messages" class="tab-panel hidden">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2 style="margin: 0; font-size: 1.15rem">Pesan &amp; Pertanyaan Event</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pengirim</th>
+                    <th>Perihal &amp; Pesan</th>
+                    <th>Waktu</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="messagesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SETTINGS -->
+        <section id="tab-settings" class="tab-panel hidden">
+          <div class="panel-card">
+            <h2 style="margin: 0 0 16px; font-size: 1.15rem">Informasi Tempat, Kontak Booking &amp; Tampilan Utama</h2>
+            <form id="settingsForm" class="form-grid">
+              <div class="form-group">
+                <label>Nama Coffee Shop</label>
+                <input name="shop_name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Tagline Hero</label>
+                <input name="tagline" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label>Judul Utama Hero</label>
+                <input name="hero_title" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label>Subjudul Hero</label>
+                <textarea name="hero_subtitle" class="form-control" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Judul Tentang Sahva</label>
+                <input name="about_title" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Catatan Lokasi Singkat</label>
+                <input name="location_note" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label>Cerita / Deskripsi Tentang Tempat</label>
+                <textarea name="about_text" class="form-control" rows="3"></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Alamat Lengkap</label>
+                <input name="address" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Nomor Telepon Tampil</label>
+                <input name="phone" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Nomor WhatsApp Booking (format 628xxx)</label>
+                <input name="whatsapp" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Email Reservasi</label>
+                <input name="email" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Instagram</label>
+                <input name="instagram" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>TikTok</label>
+                <input name="tiktok" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Link GoPay Bio</label>
+                <input name="gopay_bio_url" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Link Folder Menu (Google Drive)</label>
+                <input name="menu_drive_url" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label>Link Google Maps</label>
+                <input name="maps_url" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Jam Buka Weekday</label>
+                <input name="open_hours_weekday" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Jam Buka Weekend</label>
+                <input name="open_hours_weekend" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-primary">Simpan Perubahan Pengaturan</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h2 style="margin: 0 0 14px; font-size: 1.15rem">Keamanan Akun Admin (Ganti Password)</h2>
+            <form id="passwordForm" class="form-grid" style="max-width: 560px">
+              <div class="form-group">
+                <label>Password Saat Ini</label>
+                <input name="current_password" type="password" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Password Baru (min. 6 karakter)</label>
+                <input name="new_password" type="password" class="form-control" required minlength="6" />
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-accent">Perbarui Password</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal for Menu / Space Create & Edit -->
+    <div id="crudModal" class="modal-backdrop">
+      <div class="modal-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px">
+          <h3 id="modalTitle" style="margin: 0; font-family: var(--font-display); font-size: 1.6rem">Modal</h3>
+          <button type="button" id="closeModalBtn" class="btn btn-outline btn-sm">✕</button>
+        </div>
+        <form id="modalForm" class="form-grid"></form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/admin.js?v=2"></script>
+  </body>
+</html>

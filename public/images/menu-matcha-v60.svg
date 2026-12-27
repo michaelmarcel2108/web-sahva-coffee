@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#F7F5EE"/>
+      <stop offset="100%" stop-color="#E1E6DC"/>
+    </radialGradient>
+    <linearGradient id="matcha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5E8C54"/>
+      <stop offset="55%" stop-color="#88AF76"/>
+      <stop offset="100%" stop-color="#F5F2EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg2)"/>
+  <!-- Wooden Tray -->
+  <rect x="85" y="425" width="430" height="44" rx="14" fill="#9E6B47"/>
+  <!-- Iced Uji Matcha Glass -->
+  <path d="M150 205 L285 205 L270 425 L165 425 Z" fill="url(#matcha)" stroke="#FFF" stroke-width="4"/>
+  <rect x="172" y="218" width="40" height="36" rx="7" transform="rotate(-8 192 236)" fill="#FFF" opacity="0.45"/>
+  <rect x="220" y="220" width="42" height="38" rx="7" transform="rotate(10 241 239)" fill="#FFF" opacity="0.4"/>
+  <!-- V60 Carafe & Dripper -->
+  <path d="M335 305 Q335 280 365 280 L435 280 Q465 280 465 305 L475 425 L325 425 Z" fill="#FBF9F5" opacity="0.82" stroke="#D8D2C5" stroke-width="3"/>
+  <path d="M332 355 Q400 370 468 355 L473 425 L327 425 Z" fill="#633219" opacity="0.88"/>
+  <polygon points="335,190 465,190 420,280 380,280" fill="#FAF7F2" stroke="#CFC7BA" stroke-width="3"/>
+  <ellipse cx="400" cy="190" rx="65" ry="12" fill="#EFE8DE"/>
+</svg>

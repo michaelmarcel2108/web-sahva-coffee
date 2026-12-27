@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7B88E"/>
+      <stop offset="48%" stop-color="#F6DFC2"/>
+      <stop offset="100%" stop-color="#DCE6DC"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B7864"/>
+      <stop offset="100%" stop-color="#2F4538"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="620" cy="145" r="54" fill="#FFF3D6" opacity="0.85"/>
+  <!-- Distant Hills & Mist -->
+  <path d="M0 300 Q190 215 410 270 T800 240 L800 600 L0 600 Z" fill="#89A192" opacity="0.6"/>
+  <path d="M0 345 Q240 280 480 330 T800 305 L800 600 L0 600 Z" fill="url(#hill1)"/>
+  <!-- Pine Silhouettes -->
+  <g fill="#24372C">
+    <polygon points="90,340 120,250 150,340"/>
+    <polygon points="145,350 170,275 195,350"/>
+    <polygon points="655,335 685,245 715,335"/>
+    <polygon points="710,345 745,260 780,345"/>
+  </g>
+  <!-- Cantilevered Timber Deck -->
+  <polygon points="0,420 800,455 800,600 0,600" fill="#7C4D30"/>
+  <line x1="0" y1="445" x2="800" y2="480" stroke="#5C3720" stroke-width="4"/>
+  <line x1="0" y1="485" x2="800" y2="520" stroke="#5C3720" stroke-width="4"/>
+  <line x1="0" y1="530" x2="800" y2="565" stroke="#5C3720" stroke-width="4"/>
+  <!-- Glass & Timber Railing -->
+  <rect x="0" y="370" width="800" height="8" fill="#5C3720"/>
+  <rect x="110" y="378" width="12" height="48" fill="#4A2B18"/>
+  <rect x="330" y="378" width="12" height="58" fill="#4A2B18"/>
+  <rect x="550" y="378" width="12" height="68" fill="#4A2B18"/>
+  <!-- Minimalist Deck Table & Cups -->
+  <rect x="260" y="455" width="210" height="16" rx="5" fill="#A67454"/>
+  <rect x="290" y="471" width="14" height="85" fill="#4A2B18"/>
+  <rect x="425" y="471" width="14" height="85" fill="#4A2B18"/>
+  <rect x="315" y="430" width="28" height="25" rx="6" fill="#FAF7F2"/>
+  <rect x="378" y="426" width="26" height="29" rx="5" fill="#EFE7DA"/>
+</svg>
