@@ -340,54 +340,7 @@ function seedDatabase() {
     const today = new Date().toISOString().slice(0, 10);
     const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
     const sampleBookings = [
-      {
-        booking_code: 'SHV-2026-101',
-        customer_name: 'Nadia Kusuma',
-        phone: '081298765432',
-        email: 'nadia.kusuma@email.com',
-        booking_date: today,
-        booking_time: '16:30',
-        guests: 4,
-        area_preference: 'Outdoor - Outdoor Timber Deck',
-        notes: 'Mohon meja area outdoor untuk santai sore.',
-        status: 'confirmed'
-      },
-      {
-        booking_code: 'SHV-2026-102',
-        customer_name: 'Raka Pratama',
-        phone: '085611223344',
-        email: 'raka.p@studio.id',
-        booking_date: today,
-        booking_time: '10:00',
-        guests: 2,
-        area_preference: 'Indoor - Cozy Corner & Gathering Space',
-        notes: 'Need power outlet for laptop meeting.',
-        status: 'pending'
-      },
-      {
-        booking_code: 'SHV-2026-103',
-        customer_name: 'Citra & Keluarga',
-        phone: '081344556677',
-        email: 'citra.wijaya@mail.com',
-        booking_date: tomorrow,
-        booking_time: '09:00',
-        guests: 6,
-        area_preference: 'Outdoor - Teras Taman & Courtyard Terbuka',
-        notes: 'Acara sarapan keluarga, butuh 1 baby chair.',
-        status: 'pending'
-      },
-      {
-        booking_code: 'SHV-2026-104',
-        customer_name: 'Dimas Hendrawan',
-        phone: '082177889900',
-        email: '',
-        booking_date: tomorrow,
-        booking_time: '14:00',
-        guests: 3,
-        area_preference: 'Indoor - Main Indoor Lounge & Coffee Bar',
-        notes: '',
-        status: 'confirmed'
-      }
+
     ];
 
     const insertBooking = db.prepare(
@@ -409,17 +362,7 @@ function seedDatabase() {
     }
   }
 
-  // Seed sample contact message
-  const msgCount = db.prepare('SELECT COUNT(*) AS count FROM contact_messages').get().count;
-  if (msgCount === 0) {
-    db.prepare('INSERT INTO contact_messages (name, contact, subject, message, is_read) VALUES (?, ?, ?, ?, ?)').run(
-      'Arif Rahman',
-      '081900112233',
-      'Reservasi Private Gathering 20 Orang',
-      'Halo tim Sahva Coffee, kami berencana mengadakan intimate acoustic dinner bulan depan untuk 20 orang di area Skyline Deck. Apakah tersedia paket khusus?',
-      0
-    );
-  }
+
 }
 
 seedDatabase();
