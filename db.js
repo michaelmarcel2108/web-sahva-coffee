@@ -3,16 +3,34 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 
-const DATA_DIR = path.join(__dirname, 'data');
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+const isVercel = !!process.env.VERCEL;
+const SOURCE_DB_PATH = path.join(__dirname, 'data', 'sahva.db');
+
+let DATA_DIR;
+let DB_PATH;
+
+if (isVercel) {
+  // Di Vercel hanya folder /tmp yang boleh ditulis
+  DATA_DIR = '/tmp';
+  DB_PATH = path.join(DATA_DIR, 'sahva.db');
+
+  // Salin database asli ke /tmp jika belum ada
+  if (!fs.existsSync(DB_PATH) && fs.existsSync(SOURCE_DB_PATH)) {
+    fs.copyFileSync(SOURCE_DB_PATH, DB_PATH);
+  }
+} else {
+  // Di komputer lokal tetap pakai folder data/sahva.db
+  DATA_DIR = path.join(__dirname, 'data');
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+  DB_PATH = path.join(DATA_DIR, 'sahva.db');
 }
 
-const DB_PATH = path.join(DATA_DIR, 'sahva.db');
 const db = new DatabaseSync(DB_PATH);
 
 db.exec(`
-  PRAGMA journal_mode = WAL;
+  PRAGMA journal_mode = ${isVercel ? 'DELETE' : 'WAL'};
   PRAGMA foreign_keys = ON;
 
   CREATE TABLE IF NOT EXISTS settings (
